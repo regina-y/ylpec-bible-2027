@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>元朗平安福音堂2027年 新約網上讀經表 — 委身承使命，愛鄰證主恩</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --red: #c62828;
+    --holiday-bg: #fff5f5;
+    --weekend-bg: #f8fafc;
+    --link: #1d4ed8;
+    --link-hover: #1e40af;
+    --done-bg: #ecfdf5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 48px;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2c4257 100%);
+    color: #fff;
+    padding: 28px 20px 24px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  }
+  header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  header .theme {
+    font-size: 1.05rem;
+    color: #fcd34d;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  header .meta {
+    font-size: 0.85rem;
+    color: #cbd5e1;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .month-nav {
+    max-width: 1180px;
+    margin: 18px auto 0;
+    padding: 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+  }
+  .month-nav button {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .month-nav button:hover {
+    background: #e2e8f0;
+  }
+  .month-nav button.active {
+    color: #fff;
+    border-color: transparent;
+  }
+  .container {
+    max-width: 1180px;
+    margin: 18px auto 0;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .month-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--border);
+  }
+  .month-header {
+    color: #fff;
+    padding: 12px 18px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .month-header .month-sub {
+    font-size: 0.8rem;
+    font-weight: 400;
+    opacity: 0.9;
+  }
+  .cal-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .cal-table th {
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 9px 4px;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+  .cal-table th.sun { color: var(--red); }
+  .cal-table th:last-child { border-right: none; }
+  .cal-table td {
+    vertical-align: top;
+    height: 92px;
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    position: relative;
+    transition: background 0.15s ease;
+  }
+  .cal-table td:last-child { border-right: none; }
+  .cal-table tr:last-child td { border-bottom: none; }
+  .cal-table td.empty {
+    background: #fafbfc;
+  }
+  .cal-table td.weekend {
+    background: var(--weekend-bg);
+  }
+  .cal-table td.holiday {
+    background: var(--holiday-bg);
+  }
+  .cal-table td.done {
+    background: var(--done-bg);
+  }
+  .day-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .day-num {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .day-num.red {
+    color: var(--red);
+  }
+  .chk {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: #059669;
+  }
+  .reading-link {
+    display: inline-block;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--link);
+    text-decoration: none;
+    line-height: 1.3;
+    word-break: break-word;
+  }
+  .reading-link:hover {
+    color: var(--link-hover);
+    text-decoration: underline;
+  }
+  .reading-full {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .note-label {
+    display: inline-block;
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .holiday-tag {
+    display: block;
+    font-size: 0.68rem;
+    color: var(--red);
+    font-weight: 600;
+    margin-top: 4px;
+    line-height: 1.25;
+  }
+  @media (max-width: 700px) {
+    header h1 { font-size: 1.25rem; }
+    .cal-table td { height: 78px; padding: 5px 4px; }
+    .reading-link { font-size: 0.78rem; }
+    .reading-full { display: none; }
+    .holiday-tag { font-size: 0.62rem; }
+    .day-num { font-size: 0.8rem; }
+    .chk { width: 14px; height: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>元朗平安福音堂2027 年新約網上讀經表</h1>
+  <div class="theme">委身承使命，愛鄰證主恩</div>
+  <div class="meta">逢週一至週五每日一章（全年 260 章），週六、週日為「默想/補讀」。</div>
+</header>
+
+<div class="month-nav" id="monthNav"></div>
+<div class="container" id="calendarContainer"></div>
+
+<script>
+const DATA = {"readingMap": {"2027-01-04": {"abbr": "太1章", "full": "馬太福音 1 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/001.html"}, "2027-01-05": {"abbr": "太2章", "full": "馬太福音 2 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/002.html"}, "2027-01-06": {"abbr": "太3章", "full": "馬太福音 3 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/003.html"}, "2027-01-07": {"abbr": "太4章", "full": "馬太福音 4 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/004.html"}, "2027-01-08": {"abbr": "太5章", "full": "馬太福音 5 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/005.html"}, "2027-01-11": {"abbr": "太6章", "full": "馬太福音 6 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/006.html"}, "2027-01-12": {"abbr": "太7章", "full": "馬太福音 7 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/007.html"}, "2027-01-13": {"abbr": "太8章", "full": "馬太福音 8 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/008.html"}, "2027-01-14": {"abbr": "太9章", "full": "馬太福音 9 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/009.html"}, "2027-01-15": {"abbr": "太10章", "full": "馬太福音 10 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/010.html"}, "2027-01-18": {"abbr": "太11章", "full": "馬太福音 11 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/011.html"}, "2027-01-19": {"abbr": "太12章", "full": "馬太福音 12 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/012.html"}, "2027-01-20": {"abbr": "太13章", "full": "馬太福音 13 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/013.html"}, "2027-01-21": {"abbr": "太14章", "full": "馬太福音 14 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/014.html"}, "2027-01-22": {"abbr": "太15章", "full": "馬太福音 15 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/015.html"}, "2027-01-25": {"abbr": "太16章", "full": "馬太福音 16 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/016.html"}, "2027-01-26": {"abbr": "太17章", "full": "馬太福音 17 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/017.html"}, "2027-01-27": {"abbr": "太18章", "full": "馬太福音 18 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/018.html"}, "2027-01-28": {"abbr": "太19章", "full": "馬太福音 19 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/019.html"}, "2027-01-29": {"abbr": "太20章", "full": "馬太福音 20 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/020.html"}, "2027-02-01": {"abbr": "太21章", "full": "馬太福音 21 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/021.html"}, "2027-02-02": {"abbr": "太22章", "full": "馬太福音 22 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/022.html"}, "2027-02-03": {"abbr": "太23章", "full": "馬太福音 23 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/023.html"}, "2027-02-04": {"abbr": "太24章", "full": "馬太福音 24 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/024.html"}, "2027-02-05": {"abbr": "太25章", "full": "馬太福音 25 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/025.html"}, "2027-02-08": {"abbr": "太26章", "full": "馬太福音 26 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/026.html"}, "2027-02-09": {"abbr": "太27章", "full": "馬太福音 27 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/027.html"}, "2027-02-10": {"abbr": "太28章", "full": "馬太福音 28 章", "book": "馬太福音", "url": "https://www.e2sbible.com/tw/bible/40_%E9%A6%AC%E5%A4%AA%E7%A6%8F%E9%9F%B3/028.html"}, "2027-02-11": {"abbr": "可1章", "full": "馬可福音 1 章", "book": "馬可福音", "url": "https://www.e2sbible.com/tw/bible/41_%E9%A6%AC%E5%8F%AF%E7%A6%8F%E9%9F%B3/001.html"}, "2027-02-12": {"abbr": "可2章", "full": "馬可福音 2 章", "book": "馬可福音", "url": "https://www.e2sbible.com/tw/bible/41_%E9%A6%AC%E5%8F%AF%E7%A6%8F%E9%9F%B3/002.html"}, "2027-02-15": {"abbr": "可3章", "full": "馬可福音 3 章", "book": "馬可福音", "url": "https://www.e2sbible.com/tw/bible/41_%E9%A6%AC%E5%8F%AF%E7%A6%8F%E9%9F%B3/003.html"}, "2027-02-16": {"abbr": "可4章", "full": "馬可福音 4 章", "book": "馬可福音", "url": "https://www.e2sbible.com/tw/bible/41_%E9%A6%AC%E5%8F%AF%E7%A6%8F%E9%9F%B3/004.html"}, "2027-02-17": {"abbr": "可5章", "full": "馬可福音 5 章", "book": "馬可福音", "url": "https://www.e2sbible.com/tw/bible/41_%E9%A6%AC%E5%8F%AF%E7%A6%8F%E9%9F%B3/005.html"}, "2027-02-18": {"abbr": "可6章", "full": "馬可福音 6 章", "book": "馬可福音", "url": "https://www.e2sbible.com/tw/bible/41_%E9%A6%AC%E5%8F%AF%E7%A6%8F%E9%9F%B3/006.html"}, "2027-02-19": {"abbr": "可7章", "full": "馬可福音 7 章", "book": "馬可福音", "url": "https://www.e2sbible.com/tw/bible/41_%E9%A6%AC%E5%8F%AF%E7%A6%8F%E9%9F%B3/007.html"}, "2027-02-22": {"abbr": "可8章", "full": "馬可福音 8 章", "book": "馬可福音", "url": "https://www.e2sbible.com/tw/bible/41_%E9%A6%AC%E5%8F%AF%E7%A6%8F%E9%9F%B3/008.html"}, "2027-02-23": {"abbr": "可9章", "full": "馬可福音 9 章", "book": "馬可福音", "url": "https://www.e2sbible.com/tw/bible/41_%E9%A6%AC%E5%8F%AF%E7%A6%8F%E9%9F%B3/009.html"}, "2027-02-24": {"abbr": "可10章", "full": "馬可福音 10 章", "book": "馬可福音", "url": "https://www.e2sbible.com/tw/bible/41_%E9%A6%AC%E5%8F%AF%E7%A6%8F%E9%9F%B3/010.html"}, "2027-02-25": {"abbr": "可11章", "full": "馬可福音 11 章", "book": "馬可福音", "url": "https://www.e2sbible.com/tw/bible/41_%E9%A6%AC%E5%8F%AF%E7%A6%8F%E9%9F%B3/011.html"}, "2027-02-26": {"abbr": "可12章", "full": "馬可福音 12 章", "book": "馬可福音", "url": "https://www.e2sbible.com/tw/bible/41_%E9%A6%AC%E5%8F%AF%E7%A6%8F%E9%9F%B3/012.html"}, "2027-03-01": {"abbr": "可13章", "full": "馬可福音 13 章", "book": "馬可福音", "url": "https://www.e2sbible.com/tw/bible/41_%E9%A6%AC%E5%8F%AF%E7%A6%8F%E9%9F%B3/013.html"}, "2027-03-02": {"abbr": "可14章", "full": "馬可福音 14 章", "book": "馬可福音", "url": "https://www.e2sbible.com/tw/bible/41_%E9%A6%AC%E5%8F%AF%E7%A6%8F%E9%9F%B3/014.html"}, "2027-03-03": {"abbr": "可15章", "full": "馬可福音 15 章", "book": "馬可福音", "url": "https://www.e2sbible.com/tw/bible/41_%E9%A6%AC%E5%8F%AF%E7%A6%8F%E9%9F%B3/015.html"}, "2027-03-04": {"abbr": "可16章", "full": "馬可福音 16 章", "book": "馬可福音", "url": "https://www.e2sbible.com/tw/bible/41_%E9%A6%AC%E5%8F%AF%E7%A6%8F%E9%9F%B3/016.html"}, "2027-03-05": {"abbr": "路1章", "full": "路加福音 1 章", "book": "路加福音", "url": "https://www.e2sbible.com/tw/bible/42_%E8%B7%AF%E5%8A%A0%E7%A6%8F%E9%9F%B3/001.html"}, "2027-03-08": {"abbr": "路2章", "full": "路加福音 2 章", "book": "路加福音", "url": "https://www.e2sbible.com/tw/bible/42_%E8%B7%AF%E5%8A%A0%E7%A6%8F%E9%9F%B3/002.html"}, "2027-03-09": {"abbr": "路3章", "full": "路加福音 3 章", "book": "路加福音", "url": "https://www.e2sbible.com/tw/bible/42_%E8%B7%AF%E5%8A%A0%E7%A6%8F%E9%9F%B3/003.html"}, "2027-03-10": {"abbr": "路4章", "full": "路加福音 4 章", "book": "路加福音", "url": "https://www.e2sbible.com/tw/bible/42_%E8%B7%AF%E5%8A%A0%E7%A6%8F%E9%9F%B3/004.html"}, "2027-03-11": {"abbr": "路5章", "full": "路加福音 5 章", "book": "路加福音", "url": "https://www.e2sbible.com/tw/bible/42_%E8%B7%AF%E5%8A%A0%E7%A6%8F%E9%9F%B3/005.html"}, "2027-03-12": {"abbr": "路6章", "full": "路加福音 6 章", "book": "路加福音", "url": "https://www.e2sbible.com/tw/bible/42_%E8%B7%AF%E5%8A%A0%E7%A6%8F%E9%9F%B3/006.html"}, "2027-03-15": {"abbr": "路7章", "full": "路加福音 7 章", "book": "路加福音", "url": "https://www.e2sbible.com/tw/bible/42_%E8%B7%AF%E5%8A%A0%E7%A6%8F%E9%9F%B3/007.html"}, "2027-03-16": {"abbr": "路8章", "full": "路加福音 8 章", "book": "路加福音", "url": "https://www.e2sbible.com/tw/bible/42_%E8%B7%AF%E5%8A%A0%E7%A6%8F%E9%9F%B3/008.html"}, "2027-03-17": {"abbr": "路9章", "full": "路加福音 9 章", "book": "路加福音", "url": "https://www.e2sbible.com/tw/bible/42_%E8%B7%AF%E5%8A%A0%E7%A6%8F%E9%9F%B3/009.html"}, "2027-03-18": {"abbr": "路10章", "full": "路加福音 10 章", "book": "路加福音", "url": "https://www.e2sbible.com/tw/bible/42_%E8%B7%AF%E5%8A%A0%E7%A6%8F%E9%9F%B3/010.html"}, "2027-03-19": {"abbr": "路11章", "full": "路加福音 11 章", "book": "路加福音", "url": "https://www.e2sbible.com/tw/bible/42_%E8%B7%AF%E5%8A%A0%E7%A6%8F%E9%9F%B3/011.html"}, "2027-03-22": {"abbr": "路12章", "full": "路加福音 12 章", "book": "路加福音", "url": "https://www.e2sbible.com/tw/bible/42_%E8%B7%AF%E5%8A%A0%E7%A6%8F%E9%9F%B3/012.html"}, "2027-03-23": {"abbr": "路13章", "full": "路加福音 13 章", "book": "路加福音", "url": "https://www.e2sbible.com/tw/bible/42_%E8%B7%AF%E5%8A%A0%E7%A6%8F%E9%9F%B3/013.html"}, "2027-03-24": {"abbr": "路14章", "full": "路加福音 14 章", "book": "路加福音", "url": "https://www.e2sbible.com/tw/bible/42_%E8%B7%AF%E5%8A%A0%E7%A6%8F%E9%9F%B3/014.html"}, "2027-03-25": {"abbr": "路15章", "full": "路加福音 15 章", "book": "路加福音", "url": "https://www.e2sbible.com/tw/bible/42_%E8%B7%AF%E5%8A%A0%E7%A6%8F%E9%9F%B3/015.html"}, "2027-03-26": {"abbr": "路16章", "full": "路加福音 16 章", "book": "路加福音", "url": "https://www.e2sbible.com/tw/bible/42_%E8%B7%AF%E5%8A%A0%E7%A6%8F%E9%9F%B3/016.html"}, "2027-03-29": {"abbr": "路17章", "full": "路加福音 17 章", "book": "路加福音", "url": "https://www.e2sbible.com/tw/bible/42_%E8%B7%AF%E5%8A%A0%E7%A6%8F%E9%9F%B3/017.html"}, "2027-03-30": {"abbr": "路18章", "full": "路加福音 18 章", "book": "路加福音", "url": "https://www.e2sbible.com/tw/bible/42_%E8%B7%AF%E5%8A%A0%E7%A6%8F%E9%9F%B3/018.html"}, "2027-03-31": {"abbr": "路19章", "full": "路加福音 19 章", "book": "路加福音", "url": "https://www.e2sbible.com/tw/bible/42_%E8%B7%AF%E5%8A%A0%E7%A6%8F%E9%9F%B3/019.html"}, "2027-04-01": {"abbr": "路20章", "full": "路加福音 20 章", "book": "路加福音", "url": "https://www.e2sbible.com/tw/bible/42_%E8%B7%AF%E5%8A%A0%E7%A6%8F%E9%9F%B3/020.html"}, "2027-04-02": {"abbr": "路21章", "full": "路加福音 21 章", "book": "路加福音", "url": "https://www.e2sbible.com/tw/bible/42_%E8%B7%AF%E5%8A%A0%E7%A6%8F%E9%9F%B3/021.html"}, "2027-04-05": {"abbr": "路22章", "full": "路加福音 22 章", "book": "路加福音", "url": "https://www.e2sbible.com/tw/bible/42_%E8%B7%AF%E5%8A%A0%E7%A6%8F%E9%9F%B3/022.html"}, "2027-04-06": {"abbr": "路23章", "full": "路加福音 23 章", "book": "路加福音", "url": "https://www.e2sbible.com/tw/bible/42_%E8%B7%AF%E5%8A%A0%E7%A6%8F%E9%9F%B3/023.html"}, "2027-04-07": {"abbr": "路24章", "full": "路加福音 24 章", "book": "路加福音", "url": "https://www.e2sbible.com/tw/bible/42_%E8%B7%AF%E5%8A%A0%E7%A6%8F%E9%9F%B3/024.html"}, "2027-04-08": {"abbr": "約1章", "full": "約翰福音 1 章", "book": "約翰福音", "url": "https://www.e2sbible.com/tw/bible/43_%E7%B4%84%E7%BF%B0%E7%A6%8F%E9%9F%B3/001.html"}, "2027-04-09": {"abbr": "約2章", "full": "約翰福音 2 章", "book": "約翰福音", "url": "https://www.e2sbible.com/tw/bible/43_%E7%B4%84%E7%BF%B0%E7%A6%8F%E9%9F%B3/002.html"}, "2027-04-12": {"abbr": "約3章", "full": "約翰福音 3 章", "book": "約翰福音", "url": "https://www.e2sbible.com/tw/bible/43_%E7%B4%84%E7%BF%B0%E7%A6%8F%E9%9F%B3/003.html"}, "2027-04-13": {"abbr": "約4章", "full": "約翰福音 4 章", "book": "約翰福音", "url": "https://www.e2sbible.com/tw/bible/43_%E7%B4%84%E7%BF%B0%E7%A6%8F%E9%9F%B3/004.html"}, "2027-04-14": {"abbr": "約5章", "full": "約翰福音 5 章", "book": "約翰福音", "url": "https://www.e2sbible.com/tw/bible/43_%E7%B4%84%E7%BF%B0%E7%A6%8F%E9%9F%B3/005.html"}, "2027-04-15": {"abbr": "約6章", "full": "約翰福音 6 章", "book": "約翰福音", "url": "https://www.e2sbible.com/tw/bible/43_%E7%B4%84%E7%BF%B0%E7%A6%8F%E9%9F%B3/006.html"}, "2027-04-16": {"abbr": "約7章", "full": "約翰福音 7 章", "book": "約翰福音", "url": "https://www.e2sbible.com/tw/bible/43_%E7%B4%84%E7%BF%B0%E7%A6%8F%E9%9F%B3/007.html"}, "2027-04-19": {"abbr": "約8章", "full": "約翰福音 8 章", "book": "約翰福音", "url": "https://www.e2sbible.com/tw/bible/43_%E7%B4%84%E7%BF%B0%E7%A6%8F%E9%9F%B3/008.html"}, "2027-04-20": {"abbr": "約9章", "full": "約翰福音 9 章", "book": "約翰福音", "url": "https://www.e2sbible.com/tw/bible/43_%E7%B4%84%E7%BF%B0%E7%A6%8F%E9%9F%B3/009.html"}, "2027-04-21": {"abbr": "約10章", "full": "約翰福音 10 章", "book": "約翰福音", "url": "https://www.e2sbible.com/tw/bible/43_%E7%B4%84%E7%BF%B0%E7%A6%8F%E9%9F%B3/010.html"}, "2027-04-22": {"abbr": "約11章", "full": "約翰福音 11 章", "book": "約翰福音", "url": "https://www.e2sbible.com/tw/bible/43_%E7%B4%84%E7%BF%B0%E7%A6%8F%E9%9F%B3/011.html"}, "2027-04-23": {"abbr": "約12章", "full": "約翰福音 12 章", "book": "約翰福音", "url": "https://www.e2sbible.com/tw/bible/43_%E7%B4%84%E7%BF%B0%E7%A6%8F%E9%9F%B3/012.html"}, "2027-04-26": {"abbr": "約13章", "full": "約翰福音 13 章", "book": "約翰福音", "url": "https://www.e2sbible.com/tw/bible/43_%E7%B4%84%E7%BF%B0%E7%A6%8F%E9%9F%B3/013.html"}, "2027-04-27": {"abbr": "約14章", "full": "約翰福音 14 章", "book": "約翰福音", "url": "https://www.e2sbible.com/tw/bible/43_%E7%B4%84%E7%BF%B0%E7%A6%8F%E9%9F%B3/014.html"}, "2027-04-28": {"abbr": "約15章", "full": "約翰福音 15 章", "book": "約翰福音", "url": "https://www.e2sbible.com/tw/bible/43_%E7%B4%84%E7%BF%B0%E7%A6%8F%E9%9F%B3/015.html"}, "2027-04-29": {"abbr": "約16章", "full": "約翰福音 16 章", "book": "約翰福音", "url": "https://www.e2sbible.com/tw/bible/43_%E7%B4%84%E7%BF%B0%E7%A6%8F%E9%9F%B3/016.html"}, "2027-04-30": {"abbr": "約17章", "full": "約翰福音 17 章", "book": "約翰福音", "url": "https://www.e2sbible.com/tw/bible/43_%E7%B4%84%E7%BF%B0%E7%A6%8F%E9%9F%B3/017.html"}, "2027-05-03": {"abbr": "約18章", "full": "約翰福音 18 章", "book": "約翰福音", "url": "https://www.e2sbible.com/tw/bible/43_%E7%B4%84%E7%BF%B0%E7%A6%8F%E9%9F%B3/018.html"}, "2027-05-04": {"abbr": "約19章", "full": "約翰福音 19 章", "book": "約翰福音", "url": "https://www.e2sbible.com/tw/bible/43_%E7%B4%84%E7%BF%B0%E7%A6%8F%E9%9F%B3/019.html"}, "2027-05-05": {"abbr": "約20章", "full": "約翰福音 20 章", "book": "約翰福音", "url": "https://www.e2sbible.com/tw/bible/43_%E7%B4%84%E7%BF%B0%E7%A6%8F%E9%9F%B3/020.html"}, "2027-05-06": {"abbr": "約21章", "full": "約翰福音 21 章", "book": "約翰福音", "url": "https://www.e2sbible.com/tw/bible/43_%E7%B4%84%E7%BF%B0%E7%A6%8F%E9%9F%B3/021.html"}, "2027-05-07": {"abbr": "徒1章", "full": "使徒行傳 1 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/001.html"}, "2027-05-10": {"abbr": "徒2章", "full": "使徒行傳 2 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/002.html"}, "2027-05-11": {"abbr": "徒3章", "full": "使徒行傳 3 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/003.html"}, "2027-05-12": {"abbr": "徒4章", "full": "使徒行傳 4 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/004.html"}, "2027-05-13": {"abbr": "徒5章", "full": "使徒行傳 5 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/005.html"}, "2027-05-14": {"abbr": "徒6章", "full": "使徒行傳 6 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/006.html"}, "2027-05-17": {"abbr": "徒7章", "full": "使徒行傳 7 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/007.html"}, "2027-05-18": {"abbr": "徒8章", "full": "使徒行傳 8 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/008.html"}, "2027-05-19": {"abbr": "徒9章", "full": "使徒行傳 9 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/009.html"}, "2027-05-20": {"abbr": "徒10章", "full": "使徒行傳 10 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/010.html"}, "2027-05-21": {"abbr": "徒11章", "full": "使徒行傳 11 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/011.html"}, "2027-05-24": {"abbr": "徒12章", "full": "使徒行傳 12 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/012.html"}, "2027-05-25": {"abbr": "徒13章", "full": "使徒行傳 13 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/013.html"}, "2027-05-26": {"abbr": "徒14章", "full": "使徒行傳 14 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/014.html"}, "2027-05-27": {"abbr": "徒15章", "full": "使徒行傳 15 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/015.html"}, "2027-05-28": {"abbr": "徒16章", "full": "使徒行傳 16 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/016.html"}, "2027-05-31": {"abbr": "徒17章", "full": "使徒行傳 17 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/017.html"}, "2027-06-01": {"abbr": "徒18章", "full": "使徒行傳 18 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/018.html"}, "2027-06-02": {"abbr": "徒19章", "full": "使徒行傳 19 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/019.html"}, "2027-06-03": {"abbr": "徒20章", "full": "使徒行傳 20 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/020.html"}, "2027-06-04": {"abbr": "徒21章", "full": "使徒行傳 21 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/021.html"}, "2027-06-07": {"abbr": "徒22章", "full": "使徒行傳 22 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/022.html"}, "2027-06-08": {"abbr": "徒23章", "full": "使徒行傳 23 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/023.html"}, "2027-06-09": {"abbr": "徒24章", "full": "使徒行傳 24 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/024.html"}, "2027-06-10": {"abbr": "徒25章", "full": "使徒行傳 25 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/025.html"}, "2027-06-11": {"abbr": "徒26章", "full": "使徒行傳 26 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/026.html"}, "2027-06-14": {"abbr": "徒27章", "full": "使徒行傳 27 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/027.html"}, "2027-06-15": {"abbr": "徒28章", "full": "使徒行傳 28 章", "book": "使徒行傳", "url": "https://www.e2sbible.com/tw/bible/44_%E4%BD%BF%E5%BE%92%E8%A1%8C%E5%82%B3/028.html"}, "2027-06-16": {"abbr": "羅1章", "full": "羅馬書 1 章", "book": "羅馬書", "url": "https://www.e2sbible.com/tw/bible/45_%E7%BE%85%E9%A6%AC%E6%9B%B8/001.html"}, "2027-06-17": {"abbr": "羅2章", "full": "羅馬書 2 章", "book": "羅馬書", "url": "https://www.e2sbible.com/tw/bible/45_%E7%BE%85%E9%A6%AC%E6%9B%B8/002.html"}, "2027-06-18": {"abbr": "羅3章", "full": "羅馬書 3 章", "book": "羅馬書", "url": "https://www.e2sbible.com/tw/bible/45_%E7%BE%85%E9%A6%AC%E6%9B%B8/003.html"}, "2027-06-21": {"abbr": "羅4章", "full": "羅馬書 4 章", "book": "羅馬書", "url": "https://www.e2sbible.com/tw/bible/45_%E7%BE%85%E9%A6%AC%E6%9B%B8/004.html"}, "2027-06-22": {"abbr": "羅5章", "full": "羅馬書 5 章", "book": "羅馬書", "url": "https://www.e2sbible.com/tw/bible/45_%E7%BE%85%E9%A6%AC%E6%9B%B8/005.html"}, "2027-06-23": {"abbr": "羅6章", "full": "羅馬書 6 章", "book": "羅馬書", "url": "https://www.e2sbible.com/tw/bible/45_%E7%BE%85%E9%A6%AC%E6%9B%B8/006.html"}, "2027-06-24": {"abbr": "羅7章", "full": "羅馬書 7 章", "book": "羅馬書", "url": "https://www.e2sbible.com/tw/bible/45_%E7%BE%85%E9%A6%AC%E6%9B%B8/007.html"}, "2027-06-25": {"abbr": "羅8章", "full": "羅馬書 8 章", "book": "羅馬書", "url": "https://www.e2sbible.com/tw/bible/45_%E7%BE%85%E9%A6%AC%E6%9B%B8/008.html"}, "2027-06-28": {"abbr": "羅9章", "full": "羅馬書 9 章", "book": "羅馬書", "url": "https://www.e2sbible.com/tw/bible/45_%E7%BE%85%E9%A6%AC%E6%9B%B8/009.html"}, "2027-06-29": {"abbr": "羅10章", "full": "羅馬書 10 章", "book": "羅馬書", "url": "https://www.e2sbible.com/tw/bible/45_%E7%BE%85%E9%A6%AC%E6%9B%B8/010.html"}, "2027-06-30": {"abbr": "羅11章", "full": "羅馬書 11 章", "book": "羅馬書", "url": "https://www.e2sbible.com/tw/bible/45_%E7%BE%85%E9%A6%AC%E6%9B%B8/011.html"}, "2027-07-01": {"abbr": "羅12章", "full": "羅馬書 12 章", "book": "羅馬書", "url": "https://www.e2sbible.com/tw/bible/45_%E7%BE%85%E9%A6%AC%E6%9B%B8/012.html"}, "2027-07-02": {"abbr": "羅13章", "full": "羅馬書 13 章", "book": "羅馬書", "url": "https://www.e2sbible.com/tw/bible/45_%E7%BE%85%E9%A6%AC%E6%9B%B8/013.html"}, "2027-07-05": {"abbr": "羅14章", "full": "羅馬書 14 章", "book": "羅馬書", "url": "https://www.e2sbible.com/tw/bible/45_%E7%BE%85%E9%A6%AC%E6%9B%B8/014.html"}, "2027-07-06": {"abbr": "羅15章", "full": "羅馬書 15 章", "book": "羅馬書", "url": "https://www.e2sbible.com/tw/bible/45_%E7%BE%85%E9%A6%AC%E6%9B%B8/015.html"}, "2027-07-07": {"abbr": "羅16章", "full": "羅馬書 16 章", "book": "羅馬書", "url": "https://www.e2sbible.com/tw/bible/45_%E7%BE%85%E9%A6%AC%E6%9B%B8/016.html"}, "2027-07-08": {"abbr": "林前1章", "full": "哥林多前書 1 章", "book": "哥林多前書", "url": "https://www.e2sbible.com/tw/bible/46_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%89%8D%E6%9B%B8/001.html"}, "2027-07-09": {"abbr": "林前2章", "full": "哥林多前書 2 章", "book": "哥林多前書", "url": "https://www.e2sbible.com/tw/bible/46_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%89%8D%E6%9B%B8/002.html"}, "2027-07-12": {"abbr": "林前3章", "full": "哥林多前書 3 章", "book": "哥林多前書", "url": "https://www.e2sbible.com/tw/bible/46_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%89%8D%E6%9B%B8/003.html"}, "2027-07-13": {"abbr": "林前4章", "full": "哥林多前書 4 章", "book": "哥林多前書", "url": "https://www.e2sbible.com/tw/bible/46_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%89%8D%E6%9B%B8/004.html"}, "2027-07-14": {"abbr": "林前5章", "full": "哥林多前書 5 章", "book": "哥林多前書", "url": "https://www.e2sbible.com/tw/bible/46_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%89%8D%E6%9B%B8/005.html"}, "2027-07-15": {"abbr": "林前6章", "full": "哥林多前書 6 章", "book": "哥林多前書", "url": "https://www.e2sbible.com/tw/bible/46_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%89%8D%E6%9B%B8/006.html"}, "2027-07-16": {"abbr": "林前7章", "full": "哥林多前書 7 章", "book": "哥林多前書", "url": "https://www.e2sbible.com/tw/bible/46_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%89%8D%E6%9B%B8/007.html"}, "2027-07-19": {"abbr": "林前8章", "full": "哥林多前書 8 章", "book": "哥林多前書", "url": "https://www.e2sbible.com/tw/bible/46_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%89%8D%E6%9B%B8/008.html"}, "2027-07-20": {"abbr": "林前9章", "full": "哥林多前書 9 章", "book": "哥林多前書", "url": "https://www.e2sbible.com/tw/bible/46_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%89%8D%E6%9B%B8/009.html"}, "2027-07-21": {"abbr": "林前10章", "full": "哥林多前書 10 章", "book": "哥林多前書", "url": "https://www.e2sbible.com/tw/bible/46_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%89%8D%E6%9B%B8/010.html"}, "2027-07-22": {"abbr": "林前11章", "full": "哥林多前書 11 章", "book": "哥林多前書", "url": "https://www.e2sbible.com/tw/bible/46_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%89%8D%E6%9B%B8/011.html"}, "2027-07-23": {"abbr": "林前12章", "full": "哥林多前書 12 章", "book": "哥林多前書", "url": "https://www.e2sbible.com/tw/bible/46_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%89%8D%E6%9B%B8/012.html"}, "2027-07-26": {"abbr": "林前13章", "full": "哥林多前書 13 章", "book": "哥林多前書", "url": "https://www.e2sbible.com/tw/bible/46_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%89%8D%E6%9B%B8/013.html"}, "2027-07-27": {"abbr": "林前14章", "full": "哥林多前書 14 章", "book": "哥林多前書", "url": "https://www.e2sbible.com/tw/bible/46_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%89%8D%E6%9B%B8/014.html"}, "2027-07-28": {"abbr": "林前15章", "full": "哥林多前書 15 章", "book": "哥林多前書", "url": "https://www.e2sbible.com/tw/bible/46_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%89%8D%E6%9B%B8/015.html"}, "2027-07-29": {"abbr": "林前16章", "full": "哥林多前書 16 章", "book": "哥林多前書", "url": "https://www.e2sbible.com/tw/bible/46_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%89%8D%E6%9B%B8/016.html"}, "2027-07-30": {"abbr": "林後1章", "full": "哥林多後書 1 章", "book": "哥林多後書", "url": "https://www.e2sbible.com/tw/bible/47_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%BE%8C%E6%9B%B8/001.html"}, "2027-08-02": {"abbr": "林後2章", "full": "哥林多後書 2 章", "book": "哥林多後書", "url": "https://www.e2sbible.com/tw/bible/47_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%BE%8C%E6%9B%B8/002.html"}, "2027-08-03": {"abbr": "林後3章", "full": "哥林多後書 3 章", "book": "哥林多後書", "url": "https://www.e2sbible.com/tw/bible/47_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%BE%8C%E6%9B%B8/003.html"}, "2027-08-04": {"abbr": "林後4章", "full": "哥林多後書 4 章", "book": "哥林多後書", "url": "https://www.e2sbible.com/tw/bible/47_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%BE%8C%E6%9B%B8/004.html"}, "2027-08-05": {"abbr": "林後5章", "full": "哥林多後書 5 章", "book": "哥林多後書", "url": "https://www.e2sbible.com/tw/bible/47_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%BE%8C%E6%9B%B8/005.html"}, "2027-08-06": {"abbr": "林後6章", "full": "哥林多後書 6 章", "book": "哥林多後書", "url": "https://www.e2sbible.com/tw/bible/47_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%BE%8C%E6%9B%B8/006.html"}, "2027-08-09": {"abbr": "林後7章", "full": "哥林多後書 7 章", "book": "哥林多後書", "url": "https://www.e2sbible.com/tw/bible/47_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%BE%8C%E6%9B%B8/007.html"}, "2027-08-10": {"abbr": "林後8章", "full": "哥林多後書 8 章", "book": "哥林多後書", "url": "https://www.e2sbible.com/tw/bible/47_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%BE%8C%E6%9B%B8/008.html"}, "2027-08-11": {"abbr": "林後9章", "full": "哥林多後書 9 章", "book": "哥林多後書", "url": "https://www.e2sbible.com/tw/bible/47_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%BE%8C%E6%9B%B8/009.html"}, "2027-08-12": {"abbr": "林後10章", "full": "哥林多後書 10 章", "book": "哥林多後書", "url": "https://www.e2sbible.com/tw/bible/47_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%BE%8C%E6%9B%B8/010.html"}, "2027-08-13": {"abbr": "林後11章", "full": "哥林多後書 11 章", "book": "哥林多後書", "url": "https://www.e2sbible.com/tw/bible/47_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%BE%8C%E6%9B%B8/011.html"}, "2027-08-16": {"abbr": "林後12章", "full": "哥林多後書 12 章", "book": "哥林多後書", "url": "https://www.e2sbible.com/tw/bible/47_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%BE%8C%E6%9B%B8/012.html"}, "2027-08-17": {"abbr": "林後13章", "full": "哥林多後書 13 章", "book": "哥林多後書", "url": "https://www.e2sbible.com/tw/bible/47_%E5%93%A5%E6%9E%97%E5%A4%9A%E5%BE%8C%E6%9B%B8/013.html"}, "2027-08-18": {"abbr": "加1章", "full": "加拉太書 1 章", "book": "加拉太書", "url": "https://www.e2sbible.com/tw/bible/48_%E5%8A%A0%E6%8B%89%E5%A4%AA%E6%9B%B8/001.html"}, "2027-08-19": {"abbr": "加2章", "full": "加拉太書 2 章", "book": "加拉太書", "url": "https://www.e2sbible.com/tw/bible/48_%E5%8A%A0%E6%8B%89%E5%A4%AA%E6%9B%B8/002.html"}, "2027-08-20": {"abbr": "加3章", "full": "加拉太書 3 章", "book": "加拉太書", "url": "https://www.e2sbible.com/tw/bible/48_%E5%8A%A0%E6%8B%89%E5%A4%AA%E6%9B%B8/003.html"}, "2027-08-23": {"abbr": "加4章", "full": "加拉太書 4 章", "book": "加拉太書", "url": "https://www.e2sbible.com/tw/bible/48_%E5%8A%A0%E6%8B%89%E5%A4%AA%E6%9B%B8/004.html"}, "2027-08-24": {"abbr": "加5章", "full": "加拉太書 5 章", "book": "加拉太書", "url": "https://www.e2sbible.com/tw/bible/48_%E5%8A%A0%E6%8B%89%E5%A4%AA%E6%9B%B8/005.html"}, "2027-08-25": {"abbr": "加6章", "full": "加拉太書 6 章", "book": "加拉太書", "url": "https://www.e2sbible.com/tw/bible/48_%E5%8A%A0%E6%8B%89%E5%A4%AA%E6%9B%B8/006.html"}, "2027-08-26": {"abbr": "弗1章", "full": "以弗所書 1 章", "book": "以弗所書", "url": "https://www.e2sbible.com/tw/bible/49_%E4%BB%A5%E5%BC%97%E6%89%80%E6%9B%B8/001.html"}, "2027-08-27": {"abbr": "弗2章", "full": "以弗所書 2 章", "book": "以弗所書", "url": "https://www.e2sbible.com/tw/bible/49_%E4%BB%A5%E5%BC%97%E6%89%80%E6%9B%B8/002.html"}, "2027-08-30": {"abbr": "弗3章", "full": "以弗所書 3 章", "book": "以弗所書", "url": "https://www.e2sbible.com/tw/bible/49_%E4%BB%A5%E5%BC%97%E6%89%80%E6%9B%B8/003.html"}, "2027-08-31": {"abbr": "弗4章", "full": "以弗所書 4 章", "book": "以弗所書", "url": "https://www.e2sbible.com/tw/bible/49_%E4%BB%A5%E5%BC%97%E6%89%80%E6%9B%B8/004.html"}, "2027-09-01": {"abbr": "弗5章", "full": "以弗所書 5 章", "book": "以弗所書", "url": "https://www.e2sbible.com/tw/bible/49_%E4%BB%A5%E5%BC%97%E6%89%80%E6%9B%B8/005.html"}, "2027-09-02": {"abbr": "弗6章", "full": "以弗所書 6 章", "book": "以弗所書", "url": "https://www.e2sbible.com/tw/bible/49_%E4%BB%A5%E5%BC%97%E6%89%80%E6%9B%B8/006.html"}, "2027-09-03": {"abbr": "腓1章", "full": "腓立比書 1 章", "book": "腓立比書", "url": "https://www.e2sbible.com/tw/bible/50_%E8%85%93%E7%AB%8B%E6%AF%94%E6%9B%B8/001.html"}, "2027-09-06": {"abbr": "腓2章", "full": "腓立比書 2 章", "book": "腓立比書", "url": "https://www.e2sbible.com/tw/bible/50_%E8%85%93%E7%AB%8B%E6%AF%94%E6%9B%B8/002.html"}, "2027-09-07": {"abbr": "腓3章", "full": "腓立比書 3 章", "book": "腓立比書", "url": "https://www.e2sbible.com/tw/bible/50_%E8%85%93%E7%AB%8B%E6%AF%94%E6%9B%B8/003.html"}, "2027-09-08": {"abbr": "腓4章", "full": "腓立比書 4 章", "book": "腓立比書", "url": "https://www.e2sbible.com/tw/bible/50_%E8%85%93%E7%AB%8B%E6%AF%94%E6%9B%B8/004.html"}, "2027-09-09": {"abbr": "西1章", "full": "歌羅西書 1 章", "book": "歌羅西書", "url": "https://www.e2sbible.com/tw/bible/51_%E6%AD%8C%E7%BE%85%E8%A5%BF%E6%9B%B8/001.html"}, "2027-09-10": {"abbr": "西2章", "full": "歌羅西書 2 章", "book": "歌羅西書", "url": "https://www.e2sbible.com/tw/bible/51_%E6%AD%8C%E7%BE%85%E8%A5%BF%E6%9B%B8/002.html"}, "2027-09-13": {"abbr": "西3章", "full": "歌羅西書 3 章", "book": "歌羅西書", "url": "https://www.e2sbible.com/tw/bible/51_%E6%AD%8C%E7%BE%85%E8%A5%BF%E6%9B%B8/003.html"}, "2027-09-14": {"abbr": "西4章", "full": "歌羅西書 4 章", "book": "歌羅西書", "url": "https://www.e2sbible.com/tw/bible/51_%E6%AD%8C%E7%BE%85%E8%A5%BF%E6%9B%B8/004.html"}, "2027-09-15": {"abbr": "帖前1章", "full": "帖撒羅尼迦前書 1 章", "book": "帖撒羅尼迦前書", "url": "https://www.e2sbible.com/tw/bible/52_%E5%B8%96%E6%92%92%E7%BE%85%E5%B0%BC%E8%BF%A6%E5%89%8D%E6%9B%B8/001.html"}, "2027-09-16": {"abbr": "帖前2章", "full": "帖撒羅尼迦前書 2 章", "book": "帖撒羅尼迦前書", "url": "https://www.e2sbible.com/tw/bible/52_%E5%B8%96%E6%92%92%E7%BE%85%E5%B0%BC%E8%BF%A6%E5%89%8D%E6%9B%B8/002.html"}, "2027-09-17": {"abbr": "帖前3章", "full": "帖撒羅尼迦前書 3 章", "book": "帖撒羅尼迦前書", "url": "https://www.e2sbible.com/tw/bible/52_%E5%B8%96%E6%92%92%E7%BE%85%E5%B0%BC%E8%BF%A6%E5%89%8D%E6%9B%B8/003.html"}, "2027-09-20": {"abbr": "帖前4章", "full": "帖撒羅尼迦前書 4 章", "book": "帖撒羅尼迦前書", "url": "https://www.e2sbible.com/tw/bible/52_%E5%B8%96%E6%92%92%E7%BE%85%E5%B0%BC%E8%BF%A6%E5%89%8D%E6%9B%B8/004.html"}, "2027-09-21": {"abbr": "帖前5章", "full": "帖撒羅尼迦前書 5 章", "book": "帖撒羅尼迦前書", "url": "https://www.e2sbible.com/tw/bible/52_%E5%B8%96%E6%92%92%E7%BE%85%E5%B0%BC%E8%BF%A6%E5%89%8D%E6%9B%B8/005.html"}, "2027-09-22": {"abbr": "帖後1章", "full": "帖撒羅尼迦後書 1 章", "book": "帖撒羅尼迦後書", "url": "https://www.e2sbible.com/tw/bible/53_%E5%B8%96%E6%92%92%E7%BE%85%E5%B0%BC%E8%BF%A6%E5%BE%8C%E6%9B%B8/001.html"}, "2027-09-23": {"abbr": "帖後2章", "full": "帖撒羅尼迦後書 2 章", "book": "帖撒羅尼迦後書", "url": "https://www.e2sbible.com/tw/bible/53_%E5%B8%96%E6%92%92%E7%BE%85%E5%B0%BC%E8%BF%A6%E5%BE%8C%E6%9B%B8/002.html"}, "2027-09-24": {"abbr": "帖後3章", "full": "帖撒羅尼迦後書 3 章", "book": "帖撒羅尼迦後書", "url": "https://www.e2sbible.com/tw/bible/53_%E5%B8%96%E6%92%92%E7%BE%85%E5%B0%BC%E8%BF%A6%E5%BE%8C%E6%9B%B8/003.html"}, "2027-09-27": {"abbr": "提前1章", "full": "提摩太前書 1 章", "book": "提摩太前書", "url": "https://www.e2sbible.com/tw/bible/54_%E6%8F%90%E6%91%A9%E5%A4%AA%E5%89%8D%E6%9B%B8/001.html"}, "2027-09-28": {"abbr": "提前2章", "full": "提摩太前書 2 章", "book": "提摩太前書", "url": "https://www.e2sbible.com/tw/bible/54_%E6%8F%90%E6%91%A9%E5%A4%AA%E5%89%8D%E6%9B%B8/002.html"}, "2027-09-29": {"abbr": "提前3章", "full": "提摩太前書 3 章", "book": "提摩太前書", "url": "https://www.e2sbible.com/tw/bible/54_%E6%8F%90%E6%91%A9%E5%A4%AA%E5%89%8D%E6%9B%B8/003.html"}, "2027-09-30": {"abbr": "提前4章", "full": "提摩太前書 4 章", "book": "提摩太前書", "url": "https://www.e2sbible.com/tw/bible/54_%E6%8F%90%E6%91%A9%E5%A4%AA%E5%89%8D%E6%9B%B8/004.html"}, "2027-10-01": {"abbr": "提前5章", "full": "提摩太前書 5 章", "book": "提摩太前書", "url": "https://www.e2sbible.com/tw/bible/54_%E6%8F%90%E6%91%A9%E5%A4%AA%E5%89%8D%E6%9B%B8/005.html"}, "2027-10-04": {"abbr": "提前6章", "full": "提摩太前書 6 章", "book": "提摩太前書", "url": "https://www.e2sbible.com/tw/bible/54_%E6%8F%90%E6%91%A9%E5%A4%AA%E5%89%8D%E6%9B%B8/006.html"}, "2027-10-05": {"abbr": "提後1章", "full": "提摩太後書 1 章", "book": "提摩太後書", "url": "https://www.e2sbible.com/tw/bible/55_%E6%8F%90%E6%91%A9%E5%A4%AA%E5%BE%8C%E6%9B%B8/001.html"}, "2027-10-06": {"abbr": "提後2章", "full": "提摩太後書 2 章", "book": "提摩太後書", "url": "https://www.e2sbible.com/tw/bible/55_%E6%8F%90%E6%91%A9%E5%A4%AA%E5%BE%8C%E6%9B%B8/002.html"}, "2027-10-07": {"abbr": "提後3章", "full": "提摩太後書 3 章", "book": "提摩太後書", "url": "https://www.e2sbible.com/tw/bible/55_%E6%8F%90%E6%91%A9%E5%A4%AA%E5%BE%8C%E6%9B%B8/003.html"}, "2027-10-08": {"abbr": "提後4章", "full": "提摩太後書 4 章", "book": "提摩太後書", "url": "https://www.e2sbible.com/tw/bible/55_%E6%8F%90%E6%91%A9%E5%A4%AA%E5%BE%8C%E6%9B%B8/004.html"}, "2027-10-11": {"abbr": "多1章", "full": "提多書 1 章", "book": "提多書", "url": "https://www.e2sbible.com/tw/bible/56_%E6%8F%90%E5%A4%9A%E6%9B%B8/001.html"}, "2027-10-12": {"abbr": "多2章", "full": "提多書 2 章", "book": "提多書", "url": "https://www.e2sbible.com/tw/bible/56_%E6%8F%90%E5%A4%9A%E6%9B%B8/002.html"}, "2027-10-13": {"abbr": "多3章", "full": "提多書 3 章", "book": "提多書", "url": "https://www.e2sbible.com/tw/bible/56_%E6%8F%90%E5%A4%9A%E6%9B%B8/003.html"}, "2027-10-14": {"abbr": "門1章", "full": "腓利門書 1 章", "book": "腓利門書", "url": "https://www.e2sbible.com/tw/bible/57_%E8%85%93%E5%88%A9%E9%96%80%E6%9B%B8/001.html"}, "2027-10-15": {"abbr": "來1章", "full": "希伯來書 1 章", "book": "希伯來書", "url": "https://www.e2sbible.com/tw/bible/58_%E5%B8%8C%E4%BC%AF%E4%BE%86%E6%9B%B8/001.html"}, "2027-10-18": {"abbr": "來2章", "full": "希伯來書 2 章", "book": "希伯來書", "url": "https://www.e2sbible.com/tw/bible/58_%E5%B8%8C%E4%BC%AF%E4%BE%86%E6%9B%B8/002.html"}, "2027-10-19": {"abbr": "來3章", "full": "希伯來書 3 章", "book": "希伯來書", "url": "https://www.e2sbible.com/tw/bible/58_%E5%B8%8C%E4%BC%AF%E4%BE%86%E6%9B%B8/003.html"}, "2027-10-20": {"abbr": "來4章", "full": "希伯來書 4 章", "book": "希伯來書", "url": "https://www.e2sbible.com/tw/bible/58_%E5%B8%8C%E4%BC%AF%E4%BE%86%E6%9B%B8/004.html"}, "2027-10-21": {"abbr": "來5章", "full": "希伯來書 5 章", "book": "希伯來書", "url": "https://www.e2sbible.com/tw/bible/58_%E5%B8%8C%E4%BC%AF%E4%BE%86%E6%9B%B8/005.html"}, "2027-10-22": {"abbr": "來6章", "full": "希伯來書 6 章", "book": "希伯來書", "url": "https://www.e2sbible.com/tw/bible/58_%E5%B8%8C%E4%BC%AF%E4%BE%86%E6%9B%B8/006.html"}, "2027-10-25": {"abbr": "來7章", "full": "希伯來書 7 章", "book": "希伯來書", "url": "https://www.e2sbible.com/tw/bible/58_%E5%B8%8C%E4%BC%AF%E4%BE%86%E6%9B%B8/007.html"}, "2027-10-26": {"abbr": "來8章", "full": "希伯來書 8 章", "book": "希伯來書", "url": "https://www.e2sbible.com/tw/bible/58_%E5%B8%8C%E4%BC%AF%E4%BE%86%E6%9B%B8/008.html"}, "2027-10-27": {"abbr": "來9章", "full": "希伯來書 9 章", "book": "希伯來書", "url": "https://www.e2sbible.com/tw/bible/58_%E5%B8%8C%E4%BC%AF%E4%BE%86%E6%9B%B8/009.html"}, "2027-10-28": {"abbr": "來10章", "full": "希伯來書 10 章", "book": "希伯來書", "url": "https://www.e2sbible.com/tw/bible/58_%E5%B8%8C%E4%BC%AF%E4%BE%86%E6%9B%B8/010.html"}, "2027-10-29": {"abbr": "來11章", "full": "希伯來書 11 章", "book": "希伯來書", "url": "https://www.e2sbible.com/tw/bible/58_%E5%B8%8C%E4%BC%AF%E4%BE%86%E6%9B%B8/011.html"}, "2027-11-01": {"abbr": "來12章", "full": "希伯來書 12 章", "book": "希伯來書", "url": "https://www.e2sbible.com/tw/bible/58_%E5%B8%8C%E4%BC%AF%E4%BE%86%E6%9B%B8/012.html"}, "2027-11-02": {"abbr": "來13章", "full": "希伯來書 13 章", "book": "希伯來書", "url": "https://www.e2sbible.com/tw/bible/58_%E5%B8%8C%E4%BC%AF%E4%BE%86%E6%9B%B8/013.html"}, "2027-11-03": {"abbr": "雅1章", "full": "雅各書 1 章", "book": "雅各書", "url": "https://www.e2sbible.com/tw/bible/59_%E9%9B%85%E5%90%84%E6%9B%B8/001.html"}, "2027-11-04": {"abbr": "雅2章", "full": "雅各書 2 章", "book": "雅各書", "url": "https://www.e2sbible.com/tw/bible/59_%E9%9B%85%E5%90%84%E6%9B%B8/002.html"}, "2027-11-05": {"abbr": "雅3章", "full": "雅各書 3 章", "book": "雅各書", "url": "https://www.e2sbible.com/tw/bible/59_%E9%9B%85%E5%90%84%E6%9B%B8/003.html"}, "2027-11-08": {"abbr": "雅4章", "full": "雅各書 4 章", "book": "雅各書", "url": "https://www.e2sbible.com/tw/bible/59_%E9%9B%85%E5%90%84%E6%9B%B8/004.html"}, "2027-11-09": {"abbr": "雅5章", "full": "雅各書 5 章", "book": "雅各書", "url": "https://www.e2sbible.com/tw/bible/59_%E9%9B%85%E5%90%84%E6%9B%B8/005.html"}, "2027-11-10": {"abbr": "彼前1章", "full": "彼得前書 1 章", "book": "彼得前書", "url": "https://www.e2sbible.com/tw/bible/60_%E5%BD%BC%E5%BE%97%E5%89%8D%E6%9B%B8/001.html"}, "2027-11-11": {"abbr": "彼前2章", "full": "彼得前書 2 章", "book": "彼得前書", "url": "https://www.e2sbible.com/tw/bible/60_%E5%BD%BC%E5%BE%97%E5%89%8D%E6%9B%B8/002.html"}, "2027-11-12": {"abbr": "彼前3章", "full": "彼得前書 3 章", "book": "彼得前書", "url": "https://www.e2sbible.com/tw/bible/60_%E5%BD%BC%E5%BE%97%E5%89%8D%E6%9B%B8/003.html"}, "2027-11-15": {"abbr": "彼前4章", "full": "彼得前書 4 章", "book": "彼得前書", "url": "https://www.e2sbible.com/tw/bible/60_%E5%BD%BC%E5%BE%97%E5%89%8D%E6%9B%B8/004.html"}, "2027-11-16": {"abbr": "彼前5章", "full": "彼得前書 5 章", "book": "彼得前書", "url": "https://www.e2sbible.com/tw/bible/60_%E5%BD%BC%E5%BE%97%E5%89%8D%E6%9B%B8/005.html"}, "2027-11-17": {"abbr": "彼後1章", "full": "彼得後書 1 章", "book": "彼得後書", "url": "https://www.e2sbible.com/tw/bible/61_%E5%BD%BC%E5%BE%97%E5%BE%8C%E6%9B%B8/001.html"}, "2027-11-18": {"abbr": "彼後2章", "full": "彼得後書 2 章", "book": "彼得後書", "url": "https://www.e2sbible.com/tw/bible/61_%E5%BD%BC%E5%BE%97%E5%BE%8C%E6%9B%B8/002.html"}, "2027-11-19": {"abbr": "彼後3章", "full": "彼得後書 3 章", "book": "彼得後書", "url": "https://www.e2sbible.com/tw/bible/61_%E5%BD%BC%E5%BE%97%E5%BE%8C%E6%9B%B8/003.html"}, "2027-11-22": {"abbr": "約一1章", "full": "約翰一書 1 章", "book": "約翰一書", "url": "https://www.e2sbible.com/tw/bible/62_%E7%B4%84%E7%BF%B0%E4%B8%80%E6%9B%B8/001.html"}, "2027-11-23": {"abbr": "約一2章", "full": "約翰一書 2 章", "book": "約翰一書", "url": "https://www.e2sbible.com/tw/bible/62_%E7%B4%84%E7%BF%B0%E4%B8%80%E6%9B%B8/002.html"}, "2027-11-24": {"abbr": "約一3章", "full": "約翰一書 3 章", "book": "約翰一書", "url": "https://www.e2sbible.com/tw/bible/62_%E7%B4%84%E7%BF%B0%E4%B8%80%E6%9B%B8/003.html"}, "2027-11-25": {"abbr": "約一4章", "full": "約翰一書 4 章", "book": "約翰一書", "url": "https://www.e2sbible.com/tw/bible/62_%E7%B4%84%E7%BF%B0%E4%B8%80%E6%9B%B8/004.html"}, "2027-11-26": {"abbr": "約一5章", "full": "約翰一書 5 章", "book": "約翰一書", "url": "https://www.e2sbible.com/tw/bible/62_%E7%B4%84%E7%BF%B0%E4%B8%80%E6%9B%B8/005.html"}, "2027-11-29": {"abbr": "約二1章", "full": "約翰二書 1 章", "book": "約翰二書", "url": "https://www.e2sbible.com/tw/bible/63_%E7%B4%84%E7%BF%B0%E4%BA%8C%E6%9B%B8/001.html"}, "2027-11-30": {"abbr": "約三1章", "full": "約翰三書 1 章", "book": "約翰三書", "url": "https://www.e2sbible.com/tw/bible/64_%E7%B4%84%E7%BF%B0%E4%B8%89%E6%9B%B8/001.html"}, "2027-12-01": {"abbr": "猶1章", "full": "猶大書 1 章", "book": "猶大書", "url": "https://www.e2sbible.com/tw/bible/65_%E7%8C%B6%E5%A4%A7%E6%9B%B8/001.html"}, "2027-12-02": {"abbr": "啟1章", "full": "啟示錄 1 章", "book": "啟示錄", "url": "https://www.e2sbible.com/tw/bible/66_%E5%95%9F%E7%A4%BA%E9%8C%84/001.html"}, "2027-12-03": {"abbr": "啟2章", "full": "啟示錄 2 章", "book": "啟示錄", "url": "https://www.e2sbible.com/tw/bible/66_%E5%95%9F%E7%A4%BA%E9%8C%84/002.html"}, "2027-12-06": {"abbr": "啟3章", "full": "啟示錄 3 章", "book": "啟示錄", "url": "https://www.e2sbible.com/tw/bible/66_%E5%95%9F%E7%A4%BA%E9%8C%84/003.html"}, "2027-12-07": {"abbr": "啟4章", "full": "啟示錄 4 章", "book": "啟示錄", "url": "https://www.e2sbible.com/tw/bible/66_%E5%95%9F%E7%A4%BA%E9%8C%84/004.html"}, "2027-12-08": {"abbr": "啟5章", "full": "啟示錄 5 章", "book": "啟示錄", "url": "https://www.e2sbible.com/tw/bible/66_%E5%95%9F%E7%A4%BA%E9%8C%84/005.html"}, "2027-12-09": {"abbr": "啟6章", "full": "啟示錄 6 章", "book": "啟示錄", "url": "https://www.e2sbible.com/tw/bible/66_%E5%95%9F%E7%A4%BA%E9%8C%84/006.html"}, "2027-12-10": {"abbr": "啟7章", "full": "啟示錄 7 章", "book": "啟示錄", "url": "https://www.e2sbible.com/tw/bible/66_%E5%95%9F%E7%A4%BA%E9%8C%84/007.html"}, "2027-12-13": {"abbr": "啟8章", "full": "啟示錄 8 章", "book": "啟示錄", "url": "https://www.e2sbible.com/tw/bible/66_%E5%95%9F%E7%A4%BA%E9%8C%84/008.html"}, "2027-12-14": {"abbr": "啟9章", "full": "啟示錄 9 章", "book": "啟示錄", "url": "https://www.e2sbible.com/tw/bible/66_%E5%95%9F%E7%A4%BA%E9%8C%84/009.html"}, "2027-12-15": {"abbr": "啟10章", "full": "啟示錄 10 章", "book": "啟示錄", "url": "https://www.e2sbible.com/tw/bible/66_%E5%95%9F%E7%A4%BA%E9%8C%84/010.html"}, "2027-12-16": {"abbr": "啟11章", "full": "啟示錄 11 章", "book": "啟示錄", "url": "https://www.e2sbible.com/tw/bible/66_%E5%95%9F%E7%A4%BA%E9%8C%84/011.html"}, "2027-12-17": {"abbr": "啟12章", "full": "啟示錄 12 章", "book": "啟示錄", "url": "https://www.e2sbible.com/tw/bible/66_%E5%95%9F%E7%A4%BA%E9%8C%84/012.html"}, "2027-12-20": {"abbr": "啟13章", "full": "啟示錄 13 章", "book": "啟示錄", "url": "https://www.e2sbible.com/tw/bible/66_%E5%95%9F%E7%A4%BA%E9%8C%84/013.html"}, "2027-12-21": {"abbr": "啟14章", "full": "啟示錄 14 章", "book": "啟示錄", "url": "https://www.e2sbible.com/tw/bible/66_%E5%95%9F%E7%A4%BA%E9%8C%84/014.html"}, "2027-12-22": {"abbr": "啟15章", "full": "啟示錄 15 章", "book": "啟示錄", "url": "https://www.e2sbible.com/tw/bible/66_%E5%95%9F%E7%A4%BA%E9%8C%84/015.html"}, "2027-12-23": {"abbr": "啟16章", "full": "啟示錄 16 章", "book": "啟示錄", "url": "https://www.e2sbible.com/tw/bible/66_%E5%95%9F%E7%A4%BA%E9%8C%84/016.html"}, "2027-12-24": {"abbr": "啟17章", "full": "啟示錄 17 章", "book": "啟示錄", "url": "https://www.e2sbible.com/tw/bible/66_%E5%95%9F%E7%A4%BA%E9%8C%84/017.html"}, "2027-12-27": {"abbr": "啟18章", "full": "啟示錄 18 章", "book": "啟示錄", "url": "https://www.e2sbible.com/tw/bible/66_%E5%95%9F%E7%A4%BA%E9%8C%84/018.html"}, "2027-12-28": {"abbr": "啟19章", "full": "啟示錄 19 章", "book": "啟示錄", "url": "https://www.e2sbible.com/tw/bible/66_%E5%95%9F%E7%A4%BA%E9%8C%84/019.html"}, "2027-12-29": {"abbr": "啟20章", "full": "啟示錄 20 章", "book": "啟示錄", "url": "https://www.e2sbible.com/tw/bible/66_%E5%95%9F%E7%A4%BA%E9%8C%84/020.html"}, "2027-12-30": {"abbr": "啟21章", "full": "啟示錄 21 章", "book": "啟示錄", "url": "https://www.e2sbible.com/tw/bible/66_%E5%95%9F%E7%A4%BA%E9%8C%84/021.html"}, "2027-12-31": {"abbr": "啟22章", "full": "啟示錄 22 章", "book": "啟示錄", "url": "https://www.e2sbible.com/tw/bible/66_%E5%95%9F%E7%A4%BA%E9%8C%84/022.html"}}, "holidays": {"2027-01-01": "元旦", "2027-02-05": "農曆年初一前夕", "2027-02-06": "農曆年初一", "2027-02-08": "農曆年初三", "2027-02-09": "農曆年初四", "2027-03-26": "耶穌受難節", "2027-03-27": "耶穌受難節翌日", "2027-03-29": "復活節星期一", "2027-04-05": "清明節翌日", "2027-05-01": "勞動節", "2027-05-13": "佛誕", "2027-05-17": "佛誕翌日", "2027-06-09": "端午節", "2027-07-01": "香港特別行政區成立紀念日", "2027-09-16": "中秋節翌日", "2027-10-01": "國慶日", "2027-10-08": "重陽節", "2027-12-25": "聖誕節", "2027-12-27": "聖誕節後第一個周日翌日"}, "monthColors": {"1": "#2B4C7E", "2": "#8E3B46", "3": "#3A6B5C", "4": "#5B4B8A", "5": "#2E6F7E", "6": "#8A5A2B", "7": "#1F5F8B", "8": "#4A6B3E", "9": "#6E477B", "10": "#8C3838", "11": "#35586C", "12": "#7A3E48"}};
+const STORAGE_KEY = "ylpf_nt_reading_2027_progress_v1";
+const DOW = ["日", "一", "二", "三", "四", "五", "六"];
+
+let progress = {};
+try {
+  progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+} catch (e) {
+  progress = {};
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  } catch (e) {}
+}
+
+function buildNav() {
+  const nav = document.getElementById("monthNav");
+  const allBtn = document.createElement("button");
+  allBtn.textContent = "顯示全年";
+  allBtn.className = "active";
+  allBtn.style.background = "#2c4257";
+  allBtn.onclick = () => filterMonth(0, allBtn);
+  nav.appendChild(allBtn);
+
+  for (let m = 1; m <= 12; m++) {
+    const btn = document.createElement("button");
+    btn.textContent = m + "月";
+    btn.onclick = () => filterMonth(m, btn);
+    nav.appendChild(btn);
+  }
+}
+
+function filterMonth(month, activeBtn) {
+  const nav = document.getElementById("monthNav");
+  Array.from(nav.children).forEach(b => {
+    b.classList.remove("active");
+    b.style.background = "#fff";
+    b.style.color = "#1e293b";
+  });
+  activeBtn.classList.add("active");
+  activeBtn.style.background = month === 0 ? "#2c4257" : DATA.monthColors[month];
+  activeBtn.style.color = "#fff";
+
+  document.querySelectorAll(".month-card").forEach(card => {
+    if (month === 0 || Number(card.dataset.month) === month) {
+      card.style.display = "block";
+    } else {
+      card.style.display = "none";
+    }
+  });
+}
+
+function buildCalendars() {
+  const container = document.getElementById("calendarContainer");
+  container.innerHTML = "";
+
+  for (let m = 1; m <= 12; m++) {
+    const card = document.createElement("section");
+    card.className = "month-card";
+    card.dataset.month = m;
+
+    const header = document.createElement("div");
+    header.className = "month-header";
+    header.style.background = DATA.monthColors[m];
+    const daysInMonth = new Date(2027, m, 0).getDate();
+    header.innerHTML = `<span>2027 年 ${m} 月</span><span class="month-sub">共 ${daysInMonth} 天</span>`;
+    card.appendChild(header);
+
+    const table = document.createElement("table");
+    table.className = "cal-table";
+
+    const thead = document.createElement("thead");
+    const trH = document.createElement("tr");
+    DOW.forEach((d, idx) => {
+      const th = document.createElement("th");
+      th.textContent = "週" + d;
+      if (idx === 0) th.className = "sun";
+      trH.appendChild(th);
+    });
+    thead.appendChild(trH);
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+    const firstDayDow = new Date(2027, m - 1, 1).getDay();
+
+    let tr = document.createElement("tr");
+    for (let i = 0; i < firstDayDow; i++) {
+      const td = document.createElement("td");
+      td.className = "empty";
+      tr.appendChild(td);
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const dateObj = new Date(2027, m - 1, day);
+      const dow = dateObj.getDay();
+      const iso = `2027-${String(m).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+      const reading = DATA.readingMap[iso];
+      const holiday = DATA.holidays[iso];
+      const isSun = dow === 0;
+      const isSat = dow === 6;
+      const isRed = isSun || Boolean(holiday);
+
+      const td = document.createElement("td");
+      if (holiday) td.classList.add("holiday");
+      else if (isSun || isSat) td.classList.add("weekend");
+      if (reading && progress[iso]) td.classList.add("done");
+
+      const top = document.createElement("div");
+      top.className = "day-top";
+
+      const numSpan = document.createElement("span");
+      numSpan.className = "day-num" + (isRed ? " red" : "");
+      numSpan.textContent = day;
+      top.appendChild(numSpan);
+
+      if (reading) {
+        const chk = document.createElement("input");
+        chk.type = "checkbox";
+        chk.className = "chk";
+        chk.checked = Boolean(progress[iso]);
+        chk.setAttribute("aria-label", `${iso} ${reading.full}`);
+        chk.onchange = () => {
+          if (chk.checked) {
+            progress[iso] = true;
+            td.classList.add("done");
+          } else {
+            delete progress[iso];
+            td.classList.remove("done");
+          }
+          saveProgress();
+        };
+        top.appendChild(chk);
+      }
+      td.appendChild(top);
+
+      if (reading) {
+        const a = document.createElement("a");
+        a.className = "reading-link";
+        a.href = reading.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = reading.abbr;
+        td.appendChild(a);
+
+        const full = document.createElement("span");
+        full.className = "reading-full";
+        full.textContent = reading.full;
+        td.appendChild(full);
+      } else if (isSun || isSat) {
+        const lbl = document.createElement("span");
+        lbl.className = "note-label";
+        lbl.textContent = "默想/補讀";
+        td.appendChild(lbl);
+      } else {
+        const lbl = document.createElement("span");
+        lbl.className = "note-label";
+        lbl.textContent = "預備";
+        td.appendChild(lbl);
+      }
+
+      if (holiday) {
+        const hTag = document.createElement("span");
+        hTag.className = "holiday-tag";
+        hTag.textContent = holiday;
+        td.appendChild(hTag);
+      }
+
+      tr.appendChild(td);
+
+      if (dow === 6 && day < daysInMonth) {
+        tbody.appendChild(tr);
+        tr = document.createElement("tr");
+      }
+    }
+
+    const lastDow = new Date(2027, m - 1, daysInMonth).getDay();
+    for (let i = lastDow + 1; i <= 6; i++) {
+      const td = document.createElement("td");
+      td.className = "empty";
+      tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+    table.appendChild(tbody);
+    card.appendChild(table);
+    container.appendChild(card);
+  }
+}
+
+buildNav();
+buildCalendars();
+</script>
+</body>
+</html>
